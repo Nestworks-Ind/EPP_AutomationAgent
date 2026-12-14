@@ -1,0 +1,1 @@
+python -c "import sys,platform;print(sys.version, platform.architecture()[0])"
