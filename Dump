@@ -1,1 +1,30 @@
 python -c "import sys,platform;print(sys.version, platform.architecture()[0])"
+
+
+Here's the technology stack table. Select it from "Layer" down and paste it into Excel; each column lands in its own cell.
+
+| Layer | Technology | Version | Purpose | Why this choice |
+|---|---|---|---|---|
+| Programming language | Python | 3.10 or newer (client has 3.14, 64-bit) | Runs the whole application | Already installed on the client machine, so nothing to install |
+| Start-up | Windows batch file (run.bat) + Python launcher (launcher.py) | – | Double-click start; unpacks packages on first start | No installer or admin rights needed |
+| Local web server | Python http.server (ThreadingHTTPServer) | Built into Python | Serves the chat screen and answers its requests on localhost:8080 | No extra framework (Flask/Django) to install |
+| User interface | HTML5, CSS3, JavaScript | – | Chat screen, sign-in, pick lists, scenario table, downloads | One page, no UI framework or build step |
+| App window | Microsoft Edge in app mode (--app) + PowerShell icon helper | Installed Edge | Own window and taskbar logo, like a desktop app | Uses the browser already on the machine |
+| Request understanding | Keyword rules (Python regular expressions) | Built into Python | Reads the typed message and finds the task and values | No AI: predictable and safe |
+| EPP integration | EPP REST API over HTTPS (Python urllib, ssl) | Built into Python | Simulations, scenarios, jobs, runs, reports | Direct API calls are fast and reliable |
+| Authentication | Basic auth to get the JWT token, then Bearer token on every call | – | Secure EPP access; token renewed every 25 min | Same sign-in EPP itself uses |
+| Git automation | Playwright for Python + Microsoft Edge | Playwright 1.66 | Uploads JMX/CSV to GitHub, commits, verifies | GitHub uses SSO with MFA, so a real browser is needed |
+| Browser engine | Node.js runtime (node.exe, bundled with Playwright) | 22.x | Engine Playwright uses to drive the browser | Shipped with the app; nothing to install |
+| Browser session | Playwright persistent browser profile | – | Remembers "Stay signed in" after the first MFA approval | MFA approved once, not on every run |
+| Monitoring | Grafana dashboard links | – | Live monitoring link for each run | Uses the existing Grafana dashboards |
+| Report input | JMeter HTML dashboard (dashboard.js, graph.js) | JMeter 5.x reports | Source of statistics, errors and graphs | Uses the standard JMeter report |
+| Excel report | XlsxWriter | 3.3 | Builds the test report and chat-history Excel files | Small library with formatting and images |
+| Time zones | zoneinfo + tzdata | Built in + tzdata package | CST and IST times in reports | Correct times on Windows |
+| Scheduling | Built-in scheduler (Python threads) + schedules.json | Built into Python | Starts jobs at the set time (once, daily, weekdays, weekly) | EPP has no scheduler of its own |
+| Data storage | JSON files and a properties file | – | Settings, schedules, chat history | No database needed |
+| Logging and evidence | Log file, screenshots (PNG), saved page HTML | – | Troubleshooting and proof of each step | Easy to share when something fails |
+| Testing | Mock EPP server (Python) + fake GitHub page + keyword-rule test cases | – | Tests every use case without touching production | Safe testing before the real EPP and Git |
+| Packaging | ZIP file (under 25 MB) + Python wheel packages | – | Delivery through GitHub web upload | Fits GitHub's 25 MB per-file limit |
+| Security | Localhost-only server, Host/Origin check, password kept only in memory | – | Protects credentials and the production systems | No secrets on disk; no other computer can connect |
+
+If you'd like it added to the workbook as its own sheet as well, I can do that.
